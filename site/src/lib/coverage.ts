@@ -46,6 +46,27 @@ export const coverage: Coverage[] = [
   },
   {
     outlet: 'WKRC Local 12',
+    title: 'Elaborate electronic lights display shines for Liberty Township neighborhood',
+    url: 'https://www.facebook.com/reel/1886270309239537',
+    date: '2026-12-14',
+    type: 'segment',
+    byline: 'Bob Herzog',
+    // Facebook's own thumbnail URL expires, so a copy is hosted here.
+    image: 'https://thehormanns.net/christmas/2026/wkrc_herzog_segment_reel.jpg',
+  },
+  {
+    outlet: 'WKRC Local 12',
+    title: "It's beginning to look a lot like pixels!",
+    url: 'https://www.facebook.com/reel/1174358381643723',
+    date: '2026-12-14',
+    type: 'social',
+    note: "Bob Herzog's own Facebook reel from his visit to the display.",
+    byline: 'Bob Herzog',
+    // Facebook's own thumbnail URL expires, so a copy is hosted here.
+    image: 'https://thehormanns.net/christmas/2026/wkrc_herzog_pixels_reel.jpg',
+  },
+  {
+    outlet: 'WKRC Local 12',
     title: 'Fiona tribute lights up Liberty Township',
     url: 'https://www.facebook.com/reel/1494911859174511',
     date: '2026-11-20',
