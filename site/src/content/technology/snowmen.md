@@ -7,6 +7,8 @@ cardImage: /images/snowmen_card.jpg
 order: 2
 navGroup: 1
 videos:
+  - id: "co3G-V0KzJA"
+    title: "2026"
   - id: "0W53e9QcRPk"
     title: "2020 (Voter Selectable)"
   - id: "GPOL_nibIAU"
@@ -81,7 +83,9 @@ A [custom Linux program](https://github.com/ghormann/GregsLights) controls the s
 
 These new snowmen are more flexible than the original design. You see better arm and snowball movement, hats that can be knocked off, the ability to stick multiple snowballs on the nose or on the ground, and a neat "duck the snowball" trick. Every so often, one of them has had enough and pulls out a big cannon to fire a massive snowball at the other.
 
-For [2020](/christmas/2020/) we gave the snowman a new ability: viewers can vote on our [voting website](/technology/voting/) for one of 7 different characters to take the place of the snowman on the right. The next time he gets knocked out by the big snowball, the character with the most votes takes his place and voting starts over. Nothing like throwing a snowball at Hans Gruber during the Holiday season!  In the years since 2020, we've been adding new characters (usually 1-2 per year), and there are now 15 to choose from. The newest additions for [2026](/christmas/2026/) are the Grinch and a Minion.
+For [2020](/christmas/2020/) we gave the snowman a new ability: viewers can vote on our [voting website](/technology/voting/) for one of 7 different characters to take the place of the snowman on the right. The next time he gets knocked out by the big snowball, the character with the most votes takes his place and voting starts over. Nothing like throwing a snowball at Hans Gruber during the Holiday season!  In the years since 2020, we've been adding new characters (usually 1-2 per year), and there are now 16 to choose from. The newest additions for [2026](/christmas/2026/) are the Grinch, a Minion, and the Gingerbread Man.
+
+For [2026](/christmas/2026/) the characters also got their own personalities. When a character arrives, its catchphrase scrolls across the sky grid ("Bello!" for the Minion, "Good grief!" for Charlie Brown, "Gotta go fast!" for Sonic). Many characters also have a signature move. The Grinch steals the left snowman's hat and keeps it, Buddy the Elf eats every snowball thrown at him, Sonic zooms off and runs around the yard, Tails flies up out of sight and floats back down, and Clark Griswold plugs in 25,000 twinkle lights on the left snowman (and the garage, too). Most characters are still pictures, which means they can't throw snowballs back. The Minion, Red Among Us, Tails, and the Gingerbread Man are instead drawn live in code, so they can throw, duck, and do every move the snowman can.
 
 ## Original Version (2002–2018)
 

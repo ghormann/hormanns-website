@@ -10,7 +10,7 @@
 import { isoDate } from './displayYears';
 import { DISPLAY } from './site';
 
-export type CoverageType = 'segment' | 'article' | 'social';
+export type CoverageType = 'segment' | 'podcast' | 'article' | 'social';
 
 export interface Coverage {
   outlet: string;
@@ -20,19 +20,72 @@ export interface Coverage {
   date: string;
   type: CoverageType;
   note?: string;
-  /** The journalist's byline, when the story carries one. Feeds schema.org author. */
-  byline?: string;
+  /** The journalist's byline (or a podcast's hosts), when the story carries one. Feeds schema.org author. */
+  byline?: string | string[];
   /** The story's own lead image, when it has one. Preferred over the page hero. */
   image?: string;
 }
 
 export const COVERAGE_LABEL: Record<CoverageType, string> = {
   segment: 'TV',
+  podcast: 'Podcast',
   article: 'Article',
   social: 'Social',
 };
 
 export const coverage: Coverage[] = [
+  {
+    outlet: 'Sharefax Credit Union',
+    title: 'Episode 13: Greg Hormann on His 75,000 Christmas Lights, Crazy Tech Terms, and Fun Holiday Trivia!',
+    url: 'https://www.youtube.com/watch?v=neDOn9u6l4w',
+    // Uploaded 2026-12-12 but scheduled to go public on the 14th.
+    date: '2026-12-14',
+    type: 'podcast',
+    byline: ['Paris Cremeans', 'Adam Evans'],
+    image: 'https://i.ytimg.com/vi/neDOn9u6l4w/maxresdefault.jpg',
+  },
+  {
+    outlet: 'WKRC Local 12',
+    title: 'Elaborate electronic lights display shines for Liberty Township neighborhood',
+    url: 'https://www.facebook.com/reel/1886270309239537',
+    date: '2026-12-14',
+    type: 'segment',
+    byline: 'Bob Herzog',
+    // Facebook's own thumbnail URL expires, so a copy is hosted here.
+    image: 'https://thehormanns.net/christmas/2026/wkrc_herzog_segment_reel.jpg',
+  },
+  {
+    outlet: 'WKRC Local 12',
+    title: "It's beginning to look a lot like pixels!",
+    url: 'https://www.facebook.com/reel/1174358381643723',
+    date: '2026-12-14',
+    type: 'social',
+    note: "Bob Herzog's own Facebook reel from his visit to the display.",
+    byline: 'Bob Herzog',
+    // Facebook's own thumbnail URL expires, so a copy is hosted here.
+    image: 'https://thehormanns.net/christmas/2026/wkrc_herzog_pixels_reel.jpg',
+  },
+  {
+    outlet: 'WKRC Local 12',
+    title: 'Fiona tribute lights up Liberty Township',
+    url: 'https://www.facebook.com/reel/1494911859174511',
+    date: '2026-11-20',
+    type: 'segment',
+    note: 'Loving tributes to Fiona have poured in over the past two days, and one of the most unique is lighting up Liberty Township in Butler County for the holiday season.',
+    byline: 'Daniel Zivian',
+    // Facebook's own thumbnail URL expires, so a copy is hosted here.
+    image: 'https://thehormanns.net/christmas/2026/wkrc_fiona_tribute_reel.jpg',
+  },
+  {
+    outlet: 'WKRC Local 12',
+    title: 'Long-running Tri-State light display featuring Fiona to include special tribute',
+    url: 'https://local12.com/news/local/long-running-light-display-featuring-fiona-to-include-special-tribute-christmas-holiday-season-led-lights-hippo-iconic-cincinnati-liberty-township-butler-county-music-sync-radio-station-zoo',
+    date: '2026-11-20',
+    type: 'article',
+    byline: 'Daniel Zivian',
+    image:
+      'https://local12.com/resources/media2/16x9/1280/1320/center/90/88b3c4fd-f391-47ca-8681-8a8b9e0e32fc-ea70a8380a1d4a97b2c304b451921d0b.png',
+  },
   {
     outlet: 'Lakota East Spark',
     title: 'Story Behind the Lights',
@@ -140,25 +193,30 @@ function youtubeEmbedUrl(url: string): string | undefined {
   return id ? `https://www.youtube.com/embed/${id}` : undefined;
 }
 
+/** Segments and podcast episodes are both videos as far as schema.org is concerned. */
+const isVideo = (c: Coverage) => c.type === 'segment' || c.type === 'podcast';
+
 /** schema.org nodes for a set of stories, for use in a page's @graph. */
 export function coverageSchema(items: Coverage[], fallbackImage?: string) {
   return items.map(c => {
     const image = c.image ?? fallbackImage;
     return {
       '@type':
-        c.type === 'segment' ? 'VideoObject' : c.type === 'social' ? 'SocialMediaPosting' : 'NewsArticle',
+        isVideo(c) ? 'VideoObject' : c.type === 'social' ? 'SocialMediaPosting' : 'NewsArticle',
       name: c.title,
-      ...(c.type === 'segment' ? {} : { headline: c.title }),
+      ...(isVideo(c) ? {} : { headline: c.title }),
       url: c.url,
-      ...(c.type === 'segment'
+      ...(isVideo(c)
         ? { uploadDate: isoDate(c.date), contentUrl: c.url, ...(youtubeEmbedUrl(c.url) ? { embedUrl: youtubeEmbedUrl(c.url) } : {}) }
         : { datePublished: isoDate(c.date) }),
-      author: c.byline
+      author: Array.isArray(c.byline)
+        ? c.byline.map(name => ({ '@type': 'Person', name }))
+        : c.byline
         ? { '@type': 'Person', name: c.byline }
         : { '@type': 'Organization', name: c.outlet },
       publisher: { '@type': 'Organization', name: c.outlet },
       ...(image
-        ? c.type === 'segment'
+        ? isVideo(c)
           ? { thumbnailUrl: image, description: `${c.outlet} coverage of ${DISPLAY.name}.` }
           : { image }
         : {}),
