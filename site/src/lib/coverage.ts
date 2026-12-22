@@ -24,6 +24,8 @@ export interface Coverage {
   byline?: string | string[];
   /** The story's own lead image, when it has one. Preferred over the page hero. */
   image?: string;
+  /** Manual placement within its year: higher goes first. Defaults to 0; ties sort newest first. */
+  rank?: number;
 }
 
 export const COVERAGE_LABEL: Record<CoverageType, string> = {
@@ -35,9 +37,20 @@ export const COVERAGE_LABEL: Record<CoverageType, string> = {
 
 export const coverage: Coverage[] = [
   {
+    outlet: 'WLWT 5',
+    title: 'This interactive Butler County display is a holiday favorite',
+    url: 'https://www.wlwt.com/article/holiday-lights-devon-drive-liberty-township/74764835',
+    // Published 7:10 PM EST on the 21st (the page's UTC timestamp reads the 22nd).
+    date: '2026-12-21',
+    type: 'article',
+    image:
+      'https://kubrick.htvapps.com/htv-prod/images/818238ae-d8ff-4b32-b28a-70f65f39fa07.png?crop=1.00xw%3A0.975xh%3B0%2C0.0254xh&resize=1200%3A*',
+  },
+  {
     outlet: 'Sharefax Credit Union',
     title: 'Episode 13: Greg Hormann on His 75,000 Christmas Lights, Crazy Tech Terms, and Fun Holiday Trivia!',
     url: 'https://www.youtube.com/watch?v=neDOn9u6l4w',
+    rank: 1,
     // Uploaded 2026-12-12 but scheduled to go public on the 14th.
     date: '2026-12-14',
     type: 'podcast',
@@ -48,6 +61,7 @@ export const coverage: Coverage[] = [
     outlet: 'WKRC Local 12',
     title: 'Elaborate electronic lights display shines for Liberty Township neighborhood',
     url: 'https://www.facebook.com/reel/1886270309239537',
+    rank: 3,
     date: '2026-12-14',
     type: 'segment',
     byline: 'Bob Herzog',
@@ -58,6 +72,7 @@ export const coverage: Coverage[] = [
     outlet: 'WKRC Local 12',
     title: "It's beginning to look a lot like pixels!",
     url: 'https://www.facebook.com/reel/1174358381643723',
+    rank: 2,
     date: '2026-12-14',
     type: 'social',
     note: "Bob Herzog's own Facebook reel from his visit to the display.",
@@ -172,12 +187,13 @@ export const coverage: Coverage[] = [
 
 export const coverageYear = (c: Coverage): number => Number(c.date.slice(0, 4));
 
-/** Newest first. */
-const byDateDesc = (a: Coverage, b: Coverage) => b.date.localeCompare(a.date);
+/** Highest rank first, then newest first. */
+const byRankThenDate = (a: Coverage, b: Coverage) =>
+  (b.rank ?? 0) - (a.rank ?? 0) || b.date.localeCompare(a.date);
 
 /** Every story that ran during a given season. */
 export function coverageFor(year: number): Coverage[] {
-  return coverage.filter(c => coverageYear(c) === year).sort(byDateDesc);
+  return coverage.filter(c => coverageYear(c) === year).sort(byRankThenDate);
 }
 
 /** All coverage, grouped by the year the story actually ran, newest first. */
