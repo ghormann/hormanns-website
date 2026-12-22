@@ -1,23 +1,27 @@
 ---
 title: "Counting Cars"
 description: "Cameras and AI object detection count the cars parked to watch the show, powering live and historical traffic stats."
-heroImage: /images/car_counter_detection.jpg
-heroImageAlt: "Camera view of the street in front of the house with a parked pickup truck outlined in a red detection box and lawn areas outlined in blue exclude boxes"
+heroImage: /images/car_counter_night.jpg
+heroImageAlt: "Night camera view over the lit front yard and driveway, with 15 cars along the street outlined in red detection boxes"
 order: 7.5
 navGroup: 2
 videos: []
 photos:
   - src: "images/car_counter_detection.jpg"
     caption: "A stationary truck detected (red) with ignore regions (blue) - Sep 2026"
+  - src: "images/car_counter_tunnel.jpg"
+    caption: "The second camera, by the light tunnel, covers a different stretch of the street: 6 parked cars counted - December 21, 2026"
   - src: "images/car_counter_max_cars.png"
-    caption: "Max cars viewing over the last hour, 8 hours, day, and year on vote-now.org"
+    caption: "Max cars viewing over the last hour, 8 hours, 24 hours, and season on vote-now.org - December 22, 2026"
   - src: "images/car_counter_stats.png"
     caption: "Live car estimate in the vote-now.org statistics summary"
+  - src: "images/car_counter_night.jpg"
+    caption: "The garage camera on a busy night: 15 parked cars detected (red) - December 20, 2026"
 showLiveCarCount: true
 sectionSidebars:
   - heading: "How it Works"
-    photoIndices: [0, 1, 2]
-    maxPhotos: 3
+    photoIndices: [0, 1, 2, 3]
+    maxPhotos: 4
 ---
 
 In [2026](/christmas/2026/), we added a car counter to the display. We had always been curious about how many people were actually watching and what the traffic patterns looked like across a night and across the season. Just as importantly, we wanted to give people planning a visit some idea of how busy we are before they get in the car. The live count is shown on our [home page](/) and [Plan Your Visit](/christmas/visit/) page so visitors can check traffic before driving over, and a summary is on [vote-now.org](https://vote-now.org) along with the other show stats.
