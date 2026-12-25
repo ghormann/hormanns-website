@@ -7,8 +7,10 @@ cardImage: /images/snowmen_card.jpg
 order: 2
 navGroup: 1
 videos:
-  - id: "co3G-V0KzJA"
+  - id: "izzHneju8KY"
     title: "2026"
+  - id: "qfDxBuERiq4"
+    title: "2026 Midnight Truce (Christmas Eve Countdown)"
   - id: "0W53e9QcRPk"
     title: "2020 (Voter Selectable)"
   - id: "GPOL_nibIAU"

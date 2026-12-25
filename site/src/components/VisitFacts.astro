@@ -19,7 +19,9 @@ const facts = [
     key: 'dates',
     label: 'Dates',
     value: `${s.openText.replace(/^\w+, /, '')} – ${s.closeText.replace(/^\w+, /, '')}`,
-    note: 'Opens the Tuesday before Thanksgiving and runs through New Year’s Day.',
+    note: s.extended
+      ? 'Extended this season! We’re staying open past New Year’s Day.'
+      : 'Opens the Tuesday before Thanksgiving and runs through New Year’s Day.',
   },
   { key: 'hours', label: 'Hours', value: `Nightly, ${SHOW_HOURS_TEXT}`, note: 'The show runs continuously — arrive any time.' },
   { key: 'radio', label: 'Audio', value: `${DISPLAY.fmFrequency} (or listen on our outdoor speakers)`, note: 'Tune in from the car, or just get out and listen.' },

@@ -19,7 +19,8 @@ export const yearsOfDisplayWords = yearCountInWords(yearsOfDisplay);
 // Season schedule
 //
 // The display opens two days before Thanksgiving (i.e. the Tuesday before) and
-// runs nightly through January 1. Everything below is derived so the dates and
+// runs nightly through January 1, unless SEASON_CLOSE_OVERRIDES says otherwise
+// for that season. Everything below is derived so the dates and
 // the Event structured data can never go stale.
 // ---------------------------------------------------------------------------
 
@@ -40,9 +41,14 @@ export function seasonOpen(year: number): Date {
   return new Date(year, 10, t.getDate() - 2);
 }
 
-/** Closing night: January 1 of the following year. */
+/** Last night (day in January) for seasons that run past New Year's Day. */
+const SEASON_CLOSE_OVERRIDES: Record<number, number> = {
+  2026: 7,
+};
+
+/** Closing night: January 1 of the following year, unless that season was extended. */
 export function seasonClose(year: number): Date {
-  return new Date(year + 1, 0, 1);
+  return new Date(year + 1, 0, SEASON_CLOSE_OVERRIDES[year] ?? 1);
 }
 
 /**
@@ -51,7 +57,7 @@ export function seasonClose(year: number): Date {
  */
 export function currentSeasonYear(now: Date = new Date()): number {
   const y = now.getFullYear();
-  // Jan 1 still belongs to the previous November's season.
+  // Early January (through closing night) still belongs to the previous November's season.
   if (now <= endOfDay(seasonClose(y - 1))) return y - 1;
   return y;
 }
@@ -124,6 +130,8 @@ export interface Season {
   startDateIso: string;
   endDateIso: string;
   active: boolean;
+  /** Runs past the usual New Year's Day close. */
+  extended: boolean;
 }
 
 export function season(now: Date = new Date()): Season {
@@ -139,6 +147,7 @@ export function season(now: Date = new Date()): Season {
     startDateIso: isoLocal(open, SHOW_OPEN_HOUR),
     endDateIso: isoLocal(close, SHOW_CLOSE_HOUR),
     active: isSeasonActive(now),
+    extended: close.getDate() > 1,
   };
 }
 
@@ -155,4 +164,15 @@ export function inVisitWindow(now: Date = new Date()): boolean {
   const month = now.getMonth();
   if (month >= VISIT_WINDOW.startMonth) return true; // Oct, Nov, Dec
   return month === VISIT_WINDOW.endMonth && now.getDate() <= VISIT_WINDOW.endDay; // Jan 1–15
+}
+
+/**
+ * Whether to invite people to the Christmas Eve countdown. Off from December 25
+ * through January 15, when the event has just happened and the invitation would
+ * read as stale; on the rest of the year.
+ */
+export function inviteToCountdown(now: Date = new Date()): boolean {
+  const month = now.getMonth();
+  const day = now.getDate();
+  return !((month === 11 && day >= 25) || (month === 0 && day <= 15));
 }

@@ -6,7 +6,7 @@ import DisplayMap from '../../components/DisplayMap.astro';
 import LiveCarCount from '../../components/LiveCarCount.astro';
 import ShowStatus from '../../components/ShowStatus.astro';
 import ShowStats from '../../components/ShowStats.astro';
-import { season, SHOW_HOURS_TEXT, SHOW_OPEN_HOUR, SHOW_CLOSE_HOUR, yearsOfDisplayWords } from '../../lib/displayYears';
+import { season, SHOW_HOURS_TEXT, SHOW_OPEN_HOUR, SHOW_CLOSE_HOUR, yearsOfDisplayWords, inviteToCountdown } from '../../lib/displayYears';
 import { showFacts } from '../../lib/showFacts';
 import {
   DISPLAY, CHARITY, VENMO_URL, DIRECTIONS_URL, fullAddress, origin, absolute,
@@ -80,17 +80,26 @@ const description = `Free Christmas light show in Liberty Township, Ohio, open n
     <h2 class="text-2xl font-bold mt-8 mb-3">When we're open</h2>
     <p>
       We open <strong>two days before Thanksgiving</strong> ({s.openText} this season) and run
-      every night through <strong>New Year's Day</strong>, {s.closeText}. The show is on from
+      every night through {s.extended
+        ? <><strong>{s.closeText}</strong>, extended this season past our usual New Year's Day close</>
+        : <><strong>New Year's Day</strong>, {s.closeText}</>}. The show is on from
       <strong>{SHOW_HOURS_TEXT}</strong>, whatever the weather.
     </p>
     <p>
       Songs play back to back continuously, so there's no set showtime to catch. Most visitors
       stay for three to five songs, but you are very welcome to stay for the whole
       <span data-show-stat="minutes-adj">{show.minutes} minute</span> show
-      if you want to see all of it. Christmas
-      Eve is our busiest and best night. See <a href="#midnight">Christmas Eve at midnight</a> below.
+      if you want to see all of it.
+      <span data-countdown-invite hidden={!inviteToCountdown()}>Christmas Eve is our busiest and
+      best night. See <a href="#midnight">Christmas Eve at midnight</a> below.</span>
     </p>
 
+    <!--
+      Hidden December 25 through January 15, right after the event. Decided at
+      build time, then re-checked in the browser by the script below so it comes
+      back on its own without a rebuild.
+    -->
+    <div data-countdown-invite hidden={!inviteToCountdown()}>
     <h2 id="midnight" class="text-2xl font-bold mt-8 mb-3">Christmas Eve at midnight</h2>
     <p>
       If you can visit only one night, make it Christmas Eve. We stay on past our usual
@@ -101,10 +110,17 @@ const description = `Free Christmas light show in Liberty Township, Ohio, open n
       <a href="/technology/text-message/">texted us</a>, so send your name in before midnight.
     </p>
     <p>
-      Just under 50 neighbors joined us last year.
-      <a href="https://www.youtube.com/watch?v=s9nfcFMzzqk" target="_blank" rel="noopener noreferrer">Watch the clock hit zero in 2025</a>
+      An estimated 55 to 65 people joined us in 2026.
+      <a href="https://www.youtube.com/watch?v=VNdp6J_MSJs" target="_blank" rel="noopener noreferrer">Watch the clock hit zero in 2026</a>
       to see what the night is like. Arrive by 11:45 PM to find a spot.
     </p>
+    </div>
+    <script>
+      import { inviteToCountdown } from '../../lib/displayYears';
+      document.querySelectorAll<HTMLElement>('[data-countdown-invite]').forEach((el) => {
+        el.hidden = !inviteToCountdown();
+      });
+    </script>
 
     <h2 class="text-2xl font-bold mt-8 mb-3">Where to find us</h2>
     <p>
